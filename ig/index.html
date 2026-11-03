@@ -11,9 +11,16 @@
   <meta http-equiv="refresh" content="0; url=/business/?utm_source=instagram&utm_medium=social&utm_campaign=bio" />
   <script>
     (function () {
-      var t = '/business/?utm_source=instagram&utm_medium=social&utm_campaign=bio';
+      /* I parametri in arrivo (es. utm_source=meta di una sponsorizzata) hanno la
+         precedenza su quelli fissi della bio: si aggiungono solo i mancanti. */
+      var t = '/business/';
+      var fixed = 'utm_source=instagram&utm_medium=social&utm_campaign=bio'.split('&');
       var extra = location.search.replace(/^\?/, '');
-      location.replace(t + (extra ? '&' + extra : '') + location.hash);
+      var have = {};
+      extra.split('&').forEach(function (p) { if (p) have[p.split('=')[0]] = 1; });
+      var base = fixed.filter(function (p) { return !have[p.split('=')[0]]; }).join('&');
+      var qs = [base, extra].filter(Boolean).join('&');
+      location.replace(t + (qs ? '?' + qs : '') + location.hash);
     })();
   </script>
   <style>body{background:#0B1220;color:#F1F5F9;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#34E27A}</style>
