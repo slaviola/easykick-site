@@ -6,7 +6,7 @@
     "easykick-prod": {
       "hosting": {
         "www": [
-          "easykick-www"
+          "easykick"
         ]
       }
     }

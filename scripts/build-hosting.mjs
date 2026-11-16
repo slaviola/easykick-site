@@ -1,5 +1,5 @@
 // Genera hosting-www/: la copia del sito da pubblicare su Firebase Hosting
-// (sito `easykick-www`, target `www`). Legge SEMPRE i file del repo (nessun
+// (sito `easykick`, target `www`). Legge SEMPRE i file del repo (nessun
 // contenuto vive altrove): basta rilanciare dopo ogni aggiornamento di `main`.
 // Il sito su GitHub Pages non usa questa cartella e non cambia.
 //
