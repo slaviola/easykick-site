@@ -4,6 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EasyKick</title>
+  <!-- Pagina di servizio (deep link e 404): mai in indice. -->
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0F172A" />
+  <!-- Anteprima dei link (WhatsApp, Telegram, iMessage, social): UGUALE per
+       tutti i percorsi, perche questa pagina e servita da GitHub Pages per
+       ogni URL sconosciuto e i tag non possono cambiare per link. L'immagine
+       ha URL assoluto (i lettori di anteprima non risolvono i relativi). -->
+  <meta name="description" content="Partite, squadre e convocazioni di calcetto, senza discussioni. Scarica EasyKick." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EasyKick" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:title" content="Ti aspettano su EasyKick" />
+  <meta property="og:description" content="Partite, squadre e convocazioni di calcetto, senza discussioni. Scarica EasyKick." />
+  <meta property="og:image" content="https://www.easykick.it/assets/og-link.png" />
+  <meta property="og:image:secure_url" content="https://www.easykick.it/assets/og-link.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="EasyKick: il calcetto si organizza qui" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ti aspettano su EasyKick" />
+  <meta name="twitter:description" content="Partite, squadre e convocazioni di calcetto, senza discussioni. Scarica EasyKick." />
+  <meta name="twitter:image" content="https://www.easykick.it/assets/og-link.png" />
+  <meta name="twitter:image:alt" content="EasyKick: il calcetto si organizza qui" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -52,10 +76,49 @@
       font-weight: 700;
       letter-spacing: 4px;
       color: #4ADE80;
-      margin: 20px 0 32px;
+      margin: 20px 0 20px;
+      user-select: all;
+      -webkit-user-select: all;
     }
 
     .code-badge.hidden { display: none; }
+
+    /* La sezione deep link centra i figli come il body */
+    #join-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    /* Pulsante d'azione: "Copia il codice e scarica l'app" */
+    .action-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background-color: #4ADE80;
+      color: #0F172A;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 28px;
+      margin: 0 0 12px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .action-btn.show { display: inline-flex; }
+    .action-btn:active { opacity: 0.85; }
+
+    .copy-msg {
+      min-height: 20px;
+      font-size: 14px;
+      color: #4ADE80;
+      text-align: center;
+      margin-bottom: 20px;
+    }
 
     .download-label {
       font-size: 14px;
@@ -87,14 +150,6 @@
 
     a.btn-secondary .store-badge { opacity: 0.45; }
 
-    .redirect-msg {
-      font-size: 14px;
-      color: #94A3B8;
-      margin-bottom: 8px;
-    }
-
-    .redirect-msg strong { color: #4ADE80; }
-
     .btn.btn-primary {
       box-shadow: 0 0 20px rgba(74,222,128,0.3);
       transform: scale(1.03);
@@ -124,14 +179,16 @@
 <body>
 
   <!-- Sezione deep link: invito partita (/join/*), invito squadra
-       (/join-squad/*) e convocazione (/convocation/*). Titolo e sottotitolo
-       vengono riscritti dallo script in base al tipo di link. -->
+       (/join-squad/*), squadra evento (/join-event/*), convocazione
+       (/convocation/*) e convocazione d'evento (/convocazione-evento/*).
+       Titolo e sottotitolo vengono riscritti dallo script in base al tipo. -->
   <div id="join-section">
     <img class="site-logo" src="/assets/easykick_logo_horizontal.svg" alt="EasyKick" />
     <h1 id="deep-title">Sei stato invitato a una partita!</h1>
-    <p class="subtitle" id="deep-subtitle">Scarica EasyKick per unirti. Il codice verrà inserito automaticamente.</p>
+    <p class="subtitle" id="deep-subtitle">Scarica EasyKick e usa questo codice per unirti.</p>
     <div id="code-badge" class="code-badge hidden"></div>
-    <p id="redirect-msg" class="redirect-msg" style="display:none">Redirect allo store tra <strong id="countdown">3</strong>s&hellip; <a href="#" id="cancel-redirect" style="color:#94A3B8;font-size:13px;">annulla</a></p>
+    <button type="button" id="copy-btn" class="action-btn">Copia il codice e scarica l&rsquo;app</button>
+    <p id="copy-msg" class="copy-msg" role="status" aria-live="polite"></p>
     <p class="download-label" id="download-label">Scegli la tua piattaforma</p>
     <a id="btn-android" class="btn" href="https://play.google.com/store/apps/details?id=it.easykick.app">
       <img class="store-badge" src="/assets/badge_google_play.svg" alt="Disponibile su Google Play" />
@@ -152,21 +209,27 @@
 
   <script>
     (function () {
-      // Quattro famiglie di deep link, tutte dichiarate nell'AASA iOS e nel
+      // Cinque famiglie di deep link, tutte dichiarate nell'AASA iOS e nel
       // manifest Android. Se l'app è installata, l'OS intercetta l'URL prima
       // che questa pagina venga caricata: se siamo qui, l'app NON c'è.
       //   1) /join/{CODE}                       → invito a una partita
       //   2) /join-squad/{TOKEN}                → invito in una squadra
       //   3) /join-event/{TOKEN}                → invito in una squadra EVENTO
       //   4) /convocation/{squadId}/{convId}    → convocazione della squadra
+      //   5) /convocazione-evento/{compId}/{matchId} → convocazione di una partita d'evento
+      //   6) /sfida/{CODE}                      → sfida con codice (solo web: NON è
+      //      nell'AASA né nel manifest; l'app non lo intercetta mai)
       // Retro-compatibile con la query string legacy ?code={CODE}.
       var path = window.location.pathname;
       var search = window.location.search;
       var joinMatch = path.match(/^\/join\/([A-Za-z0-9]{4,10})\/?$/);
+      var sfidaMatch = path.match(/^\/sfida\/([A-Za-z0-9]{4,10})\/?$/);
       var squadMatch = path.match(/^\/join-squad\/([A-Za-z0-9_-]{16,64})\/?$/);
       var eventMatch = path.match(/^\/join-event\/([A-Za-z0-9_-]{16,64})\/?$/);
       var convMatch = path.match(
         /^\/convocation\/([A-Za-z0-9_-]{6,64})\/([A-Za-z0-9_-]{6,64})\/?$/);
+      var convEventMatch = path.match(
+        /^\/convocazione-evento\/([A-Za-z0-9_-]{6,64})\/([A-Za-z0-9_-]{6,64})\/?$/);
       var queryMatch = search.match(/[?&]code=([A-Za-z0-9]{4,10})(?:&|$)/);
       var code = null;
       var kind = null;
@@ -174,12 +237,17 @@
       if (joinMatch) {
         code = joinMatch[1].toUpperCase();
         kind = 'match';
+      } else if (sfidaMatch) {
+        code = sfidaMatch[1].toUpperCase();
+        kind = 'sfida';
       } else if (squadMatch) {
         kind = 'squad';
       } else if (eventMatch) {
         kind = 'event';
       } else if (convMatch) {
         kind = 'convocation';
+      } else if (convEventMatch) {
+        kind = 'convocationEvent';
       } else if (queryMatch && path.indexOf('/join') === 0) {
         code = queryMatch[1].toUpperCase();
         kind = 'match';
@@ -201,7 +269,11 @@
       var COPY = {
         match: {
           title: 'Sei stato invitato a una partita!',
-          subtitle: 'Scarica EasyKick per unirti. Il codice verrà inserito automaticamente.'
+          subtitle: 'Scarica EasyKick e usa questo codice per unirti.'
+        },
+        sfida: {
+          title: 'Hai ricevuto una sfida!',
+          subtitle: 'Scarica EasyKick e usa questo codice per accettarla.'
         },
         squad: {
           title: 'Sei stato invitato in una squadra!',
@@ -214,6 +286,10 @@
         convocation: {
           title: 'La tua squadra ti ha convocato!',
           subtitle: 'Scarica EasyKick e rispondi con un tap: Ci sono, Non ci sono o Forse.'
+        },
+        convocationEvent: {
+          title: 'Hai ricevuto una convocazione',
+          subtitle: 'Scarica EasyKick e rispondi con un tap.'
         }
       };
       document.getElementById('deep-title').textContent = COPY[kind].title;
@@ -221,19 +297,21 @@
       document.title = 'EasyKick - ' + COPY[kind].title;
 
       var badge = document.getElementById('code-badge');
+      var copyBtn = document.getElementById('copy-btn');
+      var copyMsg = document.getElementById('copy-msg');
+      var androidBtn = document.getElementById('btn-android');
+      var iosBtn     = document.getElementById('btn-ios');
+      var downloadLabel = document.getElementById('download-label');
+
       if (code) {
         badge.textContent = code;
         badge.classList.remove('hidden');
+        copyBtn.classList.add('show');
       }
 
-      var androidBtn = document.getElementById('btn-android');
-      var iosBtn     = document.getElementById('btn-ios');
-      var redirectMsg  = document.getElementById('redirect-msg');
-      var countdownEl  = document.getElementById('countdown');
-      var cancelBtn    = document.getElementById('cancel-redirect');
-      var downloadLabel = document.getElementById('download-label');
-
-      // Appende referrer con il codice per Android (solo invito partita)
+      // Parametro referrer verso Play con il codice (solo invito partita).
+      // Innocuo per le app già pubblicate: serve all'install referrer di
+      // una versione successiva.
       if (code) {
         androidBtn.href += '&referrer=code%3D' + code;
       }
@@ -242,43 +320,74 @@
       var ua = navigator.userAgent;
       var isIOS     = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
       var isAndroid = /Android/.test(ua);
+      var isMobile  = isIOS || isAndroid;
 
-      if (!isIOS && !isAndroid) {
-        // Desktop: mostra entrambi i bottoni, nessun auto-redirect
-        return;
+      // Mobile: evidenzia lo store giusto. Nessun rimando automatico: lo
+      // store si apre solo se la persona tocca.
+      var primaryBtn = isIOS ? iosBtn : androidBtn;
+      if (isMobile) {
+        primaryBtn.classList.add('btn-primary');
+        (isIOS ? androidBtn : iosBtn).classList.add('btn-secondary');
+        downloadLabel.style.display = 'none';
       }
 
-      // Mobile: evidenzia il bottone corretto, nascondi l'altro
-      var primaryBtn   = isIOS ? iosBtn     : androidBtn;
-      var secondaryBtn = isIOS ? androidBtn : iosBtn;
-
-      primaryBtn.classList.add('btn-primary');
-      secondaryBtn.classList.add('btn-secondary');
-      downloadLabel.style.display = 'none';
-      redirectMsg.style.display = 'block';
-
-      // Countdown 3 → 2 → 1 → redirect
-      var seconds = 3;
-      var cancelled = false;
-
-      cancelBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        cancelled = true;
-        redirectMsg.style.display = 'none';
-        downloadLabel.style.display = 'block';
-        primaryBtn.classList.remove('btn-primary');
-        secondaryBtn.classList.remove('btn-secondary');
-      });
-
-      var timer = setInterval(function () {
-        if (cancelled) { clearInterval(timer); return; }
-        seconds--;
-        countdownEl.textContent = seconds;
-        if (seconds <= 0) {
-          clearInterval(timer);
-          window.location.href = primaryBtn.href;
+      // Copia negli appunti: API moderna, ripiego con textarea + execCommand
+      // (vecchi browser o contesti senza HTTPS/permesso).
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(
+            function () { return true; },
+            function () { return copyFallback(text); });
         }
-      }, 1000);
+        return Promise.resolve(copyFallback(text));
+      }
+      function copyFallback(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch (e) {
+          return false;
+        }
+      }
+      function selectBadge() {
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(badge);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(r);
+        } catch (e) { /* niente */ }
+      }
+
+      copyBtn.addEventListener('click', function () {
+        copyText(code).then(function (ok) {
+          if (!ok) {
+            // Copia impossibile: il codice resta selezionato per copiarlo a
+            // mano e lo store si sceglie con i pulsanti qui sotto.
+            selectBadge();
+            copyMsg.textContent = 'Copia il codice a mano, poi scarica l’app.';
+            return;
+          }
+          if (!isMobile) {
+            copyMsg.textContent = 'Codice copiato. Scegli il tuo store.';
+            return;
+          }
+          // Su mobile il tocco porta allo store giusto (azione della persona,
+          // non un timer).
+          copyMsg.textContent = 'Codice copiato. Ti porto allo store.';
+          setTimeout(function () { window.location.href = primaryBtn.href; }, 700);
+        });
+      });
     })();
   </script>
 
