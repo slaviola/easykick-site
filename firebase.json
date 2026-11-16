@@ -1,0 +1,53 @@
+{
+  "hosting": {
+    "target": "www",
+    "public": "hosting-www",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.git/**",
+      "**/.DS_Store",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": false,
+    "trailingSlash": true,
+    "rewrites": [
+      { "source": "/join", "destination": "/join-page.html" },
+      { "source": "/join/**", "destination": "/join-page.html" },
+      { "source": "/join-squad/**", "destination": "/join-page.html" },
+      { "source": "/join-event/**", "destination": "/join-page.html" },
+      { "source": "/convocation/**", "destination": "/join-page.html" },
+      { "source": "/convocazione-evento/**", "destination": "/join-page.html" },
+      { "source": "/sfida/**", "destination": "/join-page.html" },
+      { "source": "/privacy", "destination": "/privacy.html" }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=600" },
+          { "key": "Access-Control-Allow-Origin", "value": "*" }
+        ]
+      },
+      {
+        "source": "/.well-known/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=600" },
+          { "key": "Access-Control-Allow-Origin", "value": "*" }
+        ]
+      },
+      {
+        "source": "/.well-known/apple-app-site-association",
+        "headers": [
+          { "key": "Content-Type", "value": "application/octet-stream" }
+        ]
+      },
+      {
+        "source": "/.well-known/@(assetlinks|apple-app-site-association).json",
+        "headers": [
+          { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,2 +1,6 @@
 # Preview/dev tooling locale (Claude Code)
 .claude/
+
+# Copia per Firebase Hosting, generata da scripts/build-hosting.mjs
+hosting-www/
+*-debug.log

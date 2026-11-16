@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "easykick-prod"
+  },
+  "targets": {
+    "easykick-prod": {
+      "hosting": {
+        "www": [
+          "easykick-www"
+        ]
+      }
+    }
+  }
+}
