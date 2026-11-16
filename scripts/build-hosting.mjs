@@ -1,6 +1,8 @@
 // Genera hosting-www/: la copia del sito da pubblicare su Firebase Hosting
 // (sito `easykick`, target `www`). Legge SEMPRE i file del repo (nessun
-// contenuto vive altrove): basta rilanciare dopo ogni aggiornamento di `main`.
+// contenuto vive altrove, byte dall'indice di git: LF come su Pages anche su
+// Windows, e un file non tracciato non va mai online): basta rilanciare dopo
+// ogni aggiornamento di `main`. Se la build fallisce, hosting-www/ resta vuota.
 // Il sito su GitHub Pages non usa questa cartella e non cambia.
 //
 //   node scripts/build-hosting.mjs            copia di lavoro (prove locali)
@@ -38,6 +40,14 @@ function daCopiare(nome) {
   return true;
 }
 
+// Prima di ogni controllo si butta la cartella della build precedente, e se la
+// build fallisce (guardia di release, errore, controllo) la cartella resta
+// vuota: un deploy lanciato dopo un rifiuto non puo pubblicare una vecchia copia.
+rmSync(OUT, { recursive: true, force: true });
+process.on('exit', (codice) => {
+  if (codice !== 0) rmSync(OUT, { recursive: true, force: true });
+});
+
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
 
 function elenco(dir, base = dir) {
@@ -67,7 +77,6 @@ if (!pagina.includes("getElementById('join-section')")) {
   throw new Error('404.html della radice non e piu la pagina di invito: build interrotta.');
 }
 
-rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 const blob = (rif) => execFileSync('git', ['show', rif], { cwd: ROOT, maxBuffer: 256 * 1024 * 1024 });
 function scrivi(rel, contenuto) {
@@ -87,10 +96,17 @@ for (const obbligatorio of ['join-page.html', '404.html', '.well-known/apple-app
 }
 
 // Controllo di non divergenza: in release ogni file servito e identico byte
-// per byte a quello del commit HEAD (che e anche origin/main).
+// per byte a quello del commit HEAD (che e anche origin/main); i due derivati
+// si confrontano con la loro origine (join-page.html <- 404.html, 404.html <-
+// hosting/404.html), non con la 404.html della radice che la build sostituisce.
 if (RELEASE) {
-  for (const f of serviti) {
-    if (!readFileSync(join(OUT, f)).equals(blob(`HEAD:${f}`))) throw new Error(`copia diversa dal commit: ${f}`);
+  const attesi = new Map(serviti.filter((f) => f !== '404.html').map((f) => [f, f]));
+  attesi.set('join-page.html', '404.html');
+  attesi.set('404.html', 'hosting/404.html');
+  for (const [servito, origine] of attesi) {
+    if (!readFileSync(join(OUT, servito)).equals(blob(`HEAD:${origine}`))) {
+      throw new Error(`copia diversa dal commit: ${servito} (origine ${origine})`);
+    }
   }
 }
 console.log(`hosting-www/ generata da ${ramo}@${sha}${RELEASE ? ' (release)' : ''}: ${elenco(OUT).length} file`);
