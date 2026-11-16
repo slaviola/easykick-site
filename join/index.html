@@ -21,6 +21,9 @@
   <meta name="twitter:image" content="https://www.easykick.it/assets/og-link.png" />
   <meta name="twitter:image:alt" content="EasyKick: il calcetto si organizza qui" />
   <title>EasyKick - Invito partita</title>
+  <!-- Pagina di servizio: mai in indice (il Disallow di robots.txt e stato tolto
+       perche impediva ai lettori di anteprima di leggere i link). -->
+  <meta name="robots" content="noindex, follow" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -34,6 +37,14 @@
       align-items: center;
       justify-content: center;
       padding: 32px 24px;
+    }
+
+    /* Il contenitore centra i figli come il body (logo, codice, pulsanti) */
+    #join-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
     }
 
     .site-logo {
@@ -179,8 +190,8 @@
 
   <div id="join-container">
     <img class="site-logo" src="/assets/easykick_logo_horizontal.svg" alt="EasyKick" />
-    <h1>Sei stato invitato a una partita!</h1>
-    <p class="subtitle">Scarica EasyKick e usa questo codice per unirti.</p>
+    <h1 id="deep-title">Sei stato invitato a una partita!</h1>
+    <p class="subtitle" id="deep-subtitle">Scarica EasyKick e usa questo codice per unirti.</p>
     <div id="code-badge" class="code-badge hidden"></div>
     <button type="button" id="copy-btn" class="action-btn">Copia il codice e scarica l&rsquo;app</button>
     <p id="copy-msg" class="copy-msg" role="status" aria-live="polite"></p>
@@ -219,8 +230,10 @@
       if (!code) {
         // Codice non valido: messaggio user-friendly, non rompere il flusso
         document.getElementById('code-badge').classList.add('hidden');
+        document.getElementById('deep-title').textContent = 'Codice invito non valido';
+        document.getElementById('deep-subtitle').textContent = 'Controlla il link che hai ricevuto.';
         document.getElementById('download-label').innerHTML = 
-          'Codice invito non valido. <a href="/" style="color:#4ADE80;">Torna alla home</a>';
+          '<a href="/" style="color:#4ADE80;">Torna alla home</a>';
         document.getElementById('btn-android').style.display = 'none';
         document.getElementById('btn-ios').style.display = 'none';
         return;

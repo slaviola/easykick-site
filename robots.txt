@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 
 # Pagine di servizio: utili agli utenti, non ai motori.
-# /scarica/ e /tester/ hanno gia meta robots noindex.
-Disallow: /join/
+# /scarica/, /tester/ e /join/ hanno gia meta robots noindex.
 
 Sitemap: https://www.easykick.it/sitemap.xml
