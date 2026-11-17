@@ -23,6 +23,10 @@
           {
             "/": "/convocation/*/*",
             "comment": "EasyKick convocazioni squadra (squadId/convocationId)"
+          },
+          {
+            "/": "/convocazione-evento/*",
+            "comment": "EasyKick convocazione partita evento (compId/matchId)"
           }
         ]
       }
