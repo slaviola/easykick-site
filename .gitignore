@@ -3,4 +3,7 @@
 
 # Copia per Firebase Hosting, generata da scripts/build-hosting.mjs
 hosting-www/
+
+# Cache locale di Firebase CLI (creata dal deploy)
+.firebase/
 *-debug.log
