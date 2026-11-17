@@ -19,6 +19,8 @@
       { "source": "/convocation/**", "destination": "/join-page.html" },
       { "source": "/convocazione-evento/**", "destination": "/join-page.html" },
       { "source": "/sfida/**", "destination": "/join-page.html" },
+      { "source": "/e/**", "destination": "/evento-page.html" },
+      { "source": "/sfida-evento/**", "destination": "/sfida-evento-page.html" },
       { "source": "/privacy", "destination": "/privacy.html" }
     ],
     "headers": [
