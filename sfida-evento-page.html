@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <!-- Pagina statica, senza script e senza nomi di persone (parere Tsunade, D8): è la stessa per ogni evento e ogni
+       invito. Firebase Hosting la serve con stato 200 sui percorsi /e/** e /sfida-evento/** (vedi firebase.json);
+       chi ha l'app la apre dal link (App Link / Universal Link), gli altri scaricano EasyKick da qui. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="Sei stato invitato a una Partita Evento. Apri l'invito nell'app EasyKick." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sei stato invitato - EasyKick" />
+  <meta property="og:description" content="Sei stato invitato a una Partita Evento. Apri l'invito nell'app EasyKick." />
+  <meta property="og:image" content="https://www.easykick.it/assets/easykick_logo_horizontal.svg" />
+  <title>Sei stato invitato - EasyKick</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/easykick_symbol.svg" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #F1F5F9; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; text-align: center; }
+    .site-logo { height: 56px; width: auto; margin-bottom: 24px; filter: drop-shadow(0 0 12px rgba(74,222,128,0.25)); }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+    p { font-size: 17px; color: #94A3B8; margin-bottom: 28px; max-width: 420px; }
+    .btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; }
+    .btn { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; text-decoration: none;
+      border-radius: 12px; padding: 14px 28px; background: #334155; color: #F1F5F9; }
+    .btn.primary { background: #4ADE80; color: #0F172A; }
+    .footer { margin-top: 40px; font-size: 13px; color: #64748B; }
+    .footer a { color: #4ADE80; }
+  </style>
+</head>
+<body>
+  <img class="site-logo" src="/assets/easykick_logo_horizontal.svg" alt="EasyKick" />
+  <h1>Sei stato invitato a una Partita Evento</h1>
+  <p>Apri l'invito nell'app. Se non hai EasyKick, scaricala e poi riapri il link dalla chat.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://apps.apple.com/app/easykick/id6768992875">Scarica per iPhone</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=it.easykick.app">Scarica per Android</a>
+  </div>
+  <p class="footer">© 2026 EasyKick · <a href="mailto:info@easykick.it">info@easykick.it</a> · <a href="/privacy/">Privacy</a></p>
+</body>
+</html>
