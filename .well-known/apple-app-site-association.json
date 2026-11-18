@@ -23,6 +23,18 @@
           {
             "/": "/convocation/*/*",
             "comment": "EasyKick convocazioni squadra (squadId/convocationId)"
+          },
+          {
+            "/": "/e/*",
+            "comment": "EasyKick Partita Evento (pagina evento e segui la squadra, /e/id/A|B)"
+          },
+          {
+            "/": "/e/*/*",
+            "comment": "EasyKick Partita Evento (segui la squadra)"
+          },
+          {
+            "/": "/sfida-evento/*",
+            "comment": "EasyKick invito alla sfida di una Partita Evento"
           }
         ]
       }
