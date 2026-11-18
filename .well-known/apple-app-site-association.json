@@ -2,7 +2,9 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["WAS9523H39.it.easykick.app"],
+        "appIDs": [
+          "WAS9523H39.it.easykick.app"
+        ],
         "components": [
           {
             "/": "/join/*",
@@ -25,12 +27,16 @@
             "comment": "EasyKick convocazioni squadra (squadId/convocationId)"
           },
           {
+            "/": "/convocazione-evento/*",
+            "comment": "EasyKick convocazione partita evento (compId/matchId)"
+          },
+          {
             "/": "/e/*",
-            "comment": "EasyKick Partita Evento (pagina evento e segui la squadra, /e/id/A|B)"
+            "comment": "EasyKick Partita Evento (pagina evento)"
           },
           {
             "/": "/e/*/*",
-            "comment": "EasyKick Partita Evento (segui la squadra)"
+            "comment": "EasyKick Partita Evento (segui la squadra, /e/id/A|B)"
           },
           {
             "/": "/sfida-evento/*",

@@ -28,14 +28,16 @@
         "source": "**",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=600" },
-          { "key": "Access-Control-Allow-Origin", "value": "*" }
+          { "key": "Access-Control-Allow-Origin", "value": "*" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31556926" }
         ]
       },
       {
         "source": "/.well-known/**",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=600" },
-          { "key": "Access-Control-Allow-Origin", "value": "*" }
+          { "key": "Access-Control-Allow-Origin", "value": "*" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31556926" }
         ]
       },
       {
