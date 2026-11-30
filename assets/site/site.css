@@ -144,14 +144,6 @@ textarea{min-height:90px;resize:vertical}
 .consent input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--green)}
 .status{border-radius:12px;padding:12px 14px;font-size:14px;background:var(--green-soft);border:1px solid var(--green)}
 .hp{position:absolute;left:-9999px}
-/* struttura esempio */
-.crumbs{font-size:13.5px;color:var(--muted);padding-block:18px}
-.crumbs a{text-decoration:underline}
-.club-hero{height:clamp(180px,30vw,320px);border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(135deg,#16613a,#0e3b2a 55%,#0B1220);display:flex;align-items:flex-end;padding:18px}
-.club-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px}
-.club-hero span{position:relative;font-size:13px;font-weight:700;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:999px}
-.club-layout{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:24px}
-@media(min-width:960px){.club-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}.club-side{position:sticky;top:calc(var(--hh) + 16px)}}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tags li{border:1px solid var(--border-2);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--muted)}
 .court{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--border)}
@@ -193,7 +185,7 @@ table.hours td:last-child{text-align:right;color:var(--muted)}
 .quote{border-left:3px solid var(--green);padding:4px 0 4px 16px;color:var(--text);font-size:1.1rem;font-weight:600;max-width:52ch}
 .hero-s h1{font-size:clamp(2rem,4.2vw + .5rem,3.4rem)}
 .sticky-demo{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none}
-@media(max-width:759px){.sticky-demo{display:block}.sticky-demo .btn{width:100%;box-shadow:0 12px 30px -8px rgba(0,0,0,.8)}body{padding-bottom:120px}}
+@media(max-width:759px){.sticky-demo.on{display:block}.sticky-demo .btn{width:100%;box-shadow:0 12px 30px -8px rgba(0,0,0,.8)}body{padding-bottom:120px}}
 
 .burger.solo{margin-left:auto}
 .dd.here>button{color:var(--text)}
@@ -275,3 +267,19 @@ table.hours td:last-child{text-align:right;color:var(--muted)}
 .ill.t-a{background:radial-gradient(circle at 50% 35%,rgba(251,191,36,.3),rgba(251,191,36,.08) 70%)}
 .ill img{width:84%;height:84%;object-fit:contain;display:block}.ill img[src$=".webp"]{width:100%;height:100%;border-radius:50%;object-fit:cover;transform:scale(1.14)}.ill:has(img[src$=".webp"]){overflow:hidden;background:#0B1220;box-shadow:0 0 0 2px rgba(52,226,122,.35),0 12px 28px -12px rgba(0,0,0,.8)}
 html,body{overflow-x:clip}
+
+/* Correzioni di usabilita */
+/* campi a 16px: iOS non zooma al focus */
+form.lead input[type=text],form.lead input[type=email],form.lead input[type=tel],form.lead textarea{font-size:16px}
+/* bottone fisso: quando compare, il bottone dell'header sparisce (mai due uguali) */
+@media(max-width:759px){.has-sticky .btn-demo{display:none}.has-sticky .burger{margin-left:auto}}
+/* aree tappabili di almeno 44 px sul telefono */
+@media(max-width:899px){
+.burger{width:44px;height:44px}
+.hdr .btn{min-height:44px}
+.faq summary{padding-block:10px;margin-block:-10px}
+.seg span{display:inline-flex;align-items:center;min-height:44px}
+.link-arrow{display:inline-flex;align-items:center;min-height:44px}
+.site-footer ul{gap:0}
+.site-footer ul a{display:inline-flex;align-items:center;min-height:44px}
+}
