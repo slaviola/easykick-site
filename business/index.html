@@ -12,7 +12,7 @@
   (function () {
     var q = location.search;
     var extra = '';
-    if (extra && q.indexOf('per=') === -1) q += (q ? '&' : '?') + extra;
+    if (extra && !/[?&]per=/.test(q)) q += (q ? '&' : '?') + extra;
     location.replace('/strutture/' + q + (location.hash || ''));
   })();
 </script>

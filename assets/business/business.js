@@ -18,18 +18,27 @@
 
   function session() { try { return window.sessionStorage; } catch (e) { return null; } }
 
-  /* Parametri della campagna: prima l'URL, poi quello che avevamo salvato. */
+  /* Parametri della campagna: prima l'URL, poi quello che avevamo salvato.
+     Se l'URL porta nuove UTM, sostituiscono TUTTE le vecchie UTM salvate
+     (niente mescolanze tra campagne diverse nella stessa scheda). */
   function readParams() {
     var out = {};
     var q;
     try { q = new URLSearchParams(window.location.search); } catch (e) { q = null; }
     var s = session();
+    var clean = {};
     TRACKED.forEach(function (k) {
       var v = q ? q.get(k) : null;
-      if (v) {
-        v = v.replace(/[^\w\-.~ ]/g, '').slice(0, 80);
-        out[k] = v;
-        try { if (s) s.setItem('ek_biz_' + k, v); } catch (e) { /* storage bloccato */ }
+      if (v) v = v.replace(/[^\w\-.~ ]/g, '').slice(0, 80);
+      if (v) clean[k] = v;
+    });
+    var freshUtm = Object.keys(clean).some(function (k) { return k.indexOf('utm_') === 0; });
+    TRACKED.forEach(function (k) {
+      if (clean[k]) {
+        out[k] = clean[k];
+        try { if (s) s.setItem('ek_biz_' + k, clean[k]); } catch (e) { /* storage bloccato */ }
+      } else if (freshUtm && k.indexOf('utm_') === 0) {
+        try { if (s) s.removeItem('ek_biz_' + k); } catch (e) { /* idem */ }
       } else {
         try { var saved = s ? s.getItem('ek_biz_' + k) : null; if (saved) out[k] = saved; } catch (e) { /* idem */ }
       }
