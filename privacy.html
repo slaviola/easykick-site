@@ -194,7 +194,7 @@
     <li><strong>Token FCM (Firebase Cloud Messaging)</strong> — per l'invio di notifiche push</li>
     <li><strong>Identificatore pubblicitario</strong> — GAID (Android) o IDFA (iOS), utilizzato da Google AdMob per la pubblicità personalizzata previo consenso</li>
     <li><strong>Dati di utilizzo e crash</strong> — raccolti tramite Firebase Crashlytics per il miglioramento dell'app</li>
-    <li><strong>Codice d'invito (Android)</strong> — se installi EasyKick da un link d'invito, Google Play ci passa i parametri del link: l'app usa solo il codice della partita, della sfida o dell'evento e scarta il resto (per esempio i parametri della campagna), senza salvarlo né inviarlo. L'app lo legge una sola volta, al primo avvio dopo l'installazione e solo se non hai ancora un account, lo usa per aprirti quella partita, sfida o evento e poi lo scarta. Il codice non contiene dati personali.</li>
+    <li><strong>Codice d'invito (Android)</strong> — se installi EasyKick da un link d'invito, Google Play ci passa i parametri del link: l'app usa solo il codice della partita, della sfida o dell'evento e scarta il resto (per esempio i parametri della campagna), senza salvarlo né inviarlo. Il collegamento alla partita può restare sul telefono al massimo 7 giorni, finché l'app lo apre. L'app legge il codice una sola volta, al primo avvio dopo l'installazione e solo se non hai ancora un account, lo usa per aprirti quella partita, sfida o evento e poi lo scarta. Il codice non contiene dati personali.</li>
     <li><strong>Codice incollato (iPhone)</strong> — l'app legge gli appunti del telefono solo quando tocchi «Incolla codice», mai in automatico. Se il testo è un codice valido apre la partita o la sfida, altrimenti viene ignorato; in nessun caso viene salvato o inviato ai nostri server.</li>
   </ul>
 
@@ -290,7 +290,7 @@
     <li><strong>Dati delle partite</strong>: le partite cancellate vengono eliminate automaticamente dopo 14 giorni</li>
     <li><strong>Candidature</strong>: le candidature in stato terminale vengono eliminate dopo 30 giorni</li>
     <li><strong>Token FCM</strong>: eliminato al logout o alla cancellazione dell'account</li>
-    <li><strong>Codice d'invito e codice incollato</strong>: non conservati; usati solo per aprire la partita o la sfida e poi scartati</li>
+    <li><strong>Codice d'invito e codice incollato</strong>: non conservati sui nostri server; il collegamento resta solo sul telefono, al massimo 7 giorni</li>
     <li><strong>Locandine condivise</strong>: create sul tuo telefono e non conservate sui nostri server</li>
     <li><strong>Dati pubblicitari (AdMob)</strong>: gestiti secondo le policy di Google AdMob</li>
     <li><strong>Richieste di demo e informazioni (pagine business)</strong>: al massimo 12 mesi dall'ultimo contatto se non si conclude un contratto</li>
