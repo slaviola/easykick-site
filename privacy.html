@@ -192,8 +192,11 @@
   <h3>Dati raccolti automaticamente</h3>
   <ul>
     <li><strong>Token FCM (Firebase Cloud Messaging)</strong> — per l'invio di notifiche push</li>
-    <li><strong>Identificatore pubblicitario</strong> — GAID (Android) o IDFA (iOS), utilizzato da Google AdMob per la pubblicità personalizzata previo consenso</li>
-    <li><strong>Dati di utilizzo e crash</strong> — raccolti tramite Firebase Crashlytics per il miglioramento dell'app</li>
+    <li><strong>Misurazione pubblicitaria (solo se accetti)</strong> — se rispondi «Accetta» al primo avvio, l'app comunica a Meta e TikTok che l'hai installata e aperta e che ti sei iscritto o hai fatto l'accesso (solo il tipo di evento e il metodo «telefono», mai il numero, il nome o la città), insieme all'identificatore pubblicitario del telefono (GAID su Android; IDFA su iPhone solo se lo permetti anche nella richiesta di Apple) e ai dati tecnici che i loro strumenti aggiungono, come modello del telefono, sistema operativo e indirizzo IP. Se rifiuti, non parte nulla. Vedi la <a href="#misurazione">sezione 9</a>.</li>
+    <!-- DA CONFERMARE: elenco esatto dei dati tecnici aggiunti dagli SDK Meta e TikTok, da verificare sulla loro documentazione -->
+    <li><strong>Dati sugli errori (crash)</strong> — quando l'app si blocca o va in errore, Firebase Crashlytics registra cosa è successo: modello e sistema del telefono, versione dell'app, momento dell'errore e un identificativo casuale dell'installazione. Non colleghiamo questi dati al tuo nome né al tuo account</li>
+    <!-- DA CONFERMARE: elenco dei campi Crashlytics da verificare sulla documentazione -->
+    <li><strong>Foto caricate</strong> — foto profilo, stemmi e immagini di squadre, strutture ed eventi; ogni immagine viene controllata in automatico (vedi sezione 3, «Controllo delle immagini»)</li>
     <li><strong>Codice d'invito (Android)</strong> — se installi EasyKick da un link d'invito, Google Play ci passa i parametri del link: l'app usa solo il codice della partita, della sfida o dell'evento e scarta il resto (per esempio i parametri della campagna), senza salvarlo né inviarlo. Il collegamento alla partita può restare sul telefono al massimo 7 giorni, finché l'app lo apre. L'app legge il codice una sola volta, al primo avvio dopo l'installazione e solo se non hai ancora un account, lo usa per aprirti quella partita, sfida o evento e poi lo scarta. Il codice non contiene dati personali.</li>
     <li><strong>Codice incollato (iPhone)</strong> — l'app legge gli appunti del telefono solo quando tocchi «Incolla codice», mai in automatico. Se il testo è un codice valido apre la partita o la sfida, altrimenti viene ignorato; in nessun caso viene salvato o inviato ai nostri server.</li>
   </ul>
@@ -210,13 +213,19 @@
     <p class="card-sub">Portarti alla partita o alla sfida a cui sei stato invitato (codice d'invito o codice incollato) e permetterti di condividere link e locandine dei risultati. Base giuridica: esecuzione del contratto (Art. 6(1)(b) GDPR). I link condivisi contengono solo il codice della partita, della sfida o della squadra: chiunque lo riceva vede una pagina uguale per tutti, senza nomi né foto. La locandina del risultato di una partita, di base, non mostra nessun giocatore: con «Mostra i nomi» spento compare solo il nome di chi la condivide. Sei tu a scegliere a chi inviarla; da quel momento la gestisce l'app che usi per inviarla (per esempio WhatsApp).</p>
   </div>
   <div class="card">
-    <p class="card-title">Pubblicità tramite Google AdMob</p>
-    <p class="card-sub">Visualizzazione di annunci pubblicitari. Base giuridica: consenso dell'utente (Art. 6(1)(a) GDPR). Puoi revocare il consenso in qualsiasi momento dalle impostazioni del dispositivo.</p>
+    <p class="card-title">Misurazione pubblicitaria (Meta e TikTok)</p>
+    <p class="card-sub">Capire quali nostre pubblicità su Meta (Facebook, Instagram) e TikTok portano nuovi giocatori su EasyKick. Base giuridica: consenso (Art. 6(1)(a) GDPR), che dai o neghi al primo avvio dell'app. Puoi ritirarlo quando vuoi da Impostazioni › Privacy › «Misurazione pubblicitaria»: dal ritiro non inviamo più nulla. L'app funziona allo stesso modo in tutti e due i casi.</p>
   </div>
   <div class="card">
     <p class="card-title">Sicurezza e prevenzione frodi</p>
-    <p class="card-sub">Monitoraggio anomalie e protezione del servizio. Base giuridica: legittimo interesse (Art. 6(1)(f) GDPR).</p>
+    <p class="card-sub">Monitoraggio anomalie, protezione del servizio e correzione degli errori dell'app (report di crash con Firebase Crashlytics). Base giuridica: legittimo interesse (Art. 6(1)(f) GDPR). Puoi opporti scrivendo a <a href="mailto:info@easykick.it">info@easykick.it</a>.</p>
   </div>
+  <!-- DA CONFERMARE: Crashlytics senza consenso e senza interruttore: domanda L-P2 al legale (art. 122 Codice privacy) -->
+  <div class="card">
+    <p class="card-title">Controllo delle immagini</p>
+    <p class="card-sub">Quando carichi una foto, un sistema automatico di Google (Cloud Vision) la analizza per riconoscere contenuti per adulti o violenti. Se il contenuto risulta probabile, la foto viene rimossa e al suo posto compare l'immagine predefinita. Nessuna persona guarda le foto in questo controllo e non riconosciamo i volti. Se pensi che una tua foto sia stata rimossa per errore, scrivi a <a href="mailto:info@easykick.it">info@easykick.it</a>: la ricontrolla una persona. Base giuridica: legittimo interesse a tenere l'app sicura, anche per i più giovani (Art. 6(1)(f) GDPR).</p>
+  </div>
+  <!-- DA CONFERMARE: il founder deve confermare il riesame umano («la ricontrolla una persona»); l'utente oggi non riceve avviso nell'app; domanda L-P1 (art. 17 Reg. UE 2022/2065) -->
   <div class="card">
     <p class="card-title">Adempimenti legali</p>
     <p class="card-sub">Rispetto degli obblighi normativi applicabili. Base giuridica: obbligo legale (Art. 6(1)(c) GDPR).</p>
@@ -232,16 +241,26 @@
 
   <!-- 4 -->
   <h2>4. Sub-Responsabili del Trattamento</h2>
-  <p>EasyKick si avvale dei seguenti fornitori di servizi, ciascuno dei quali tratta dati personali per conto del Titolare. Fanno eccezione Meta (Facebook, Instagram, WhatsApp) e Google Play, che per la propria piattaforma agiscono come titolari autonomi del trattamento.</p>
+  <p>EasyKick si avvale dei seguenti fornitori di servizi, ciascuno dei quali tratta dati personali per conto del Titolare. Fanno eccezione Meta (Facebook, Instagram, WhatsApp), TikTok e Google Play, che per la propria piattaforma agiscono come titolari autonomi del trattamento, e ManyChat, che lo è solo per le finalità proprie.</p>
 
   <div class="card">
     <p class="card-title">Google Firebase (Authentication, Firestore, Cloud Messaging, Storage, Crashlytics)</p>
     <p class="card-sub">Autenticazione, database, notifiche push, archiviazione file, report di crash. <a href="https://firebase.google.com/support/privacy" target="_blank">Privacy Policy Firebase</a></p>
   </div>
   <div class="card">
-    <p class="card-title">Google AdMob</p>
-    <p class="card-sub">Pubblicità in-app, raccolta identificatori pubblicitari. <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy Google</a></p>
+    <p class="card-title">Google Cloud Vision (Google LLC)</p>
+    <p class="card-sub">Analisi automatica delle foto caricate per riconoscere contenuti per adulti o violenti (sezione 3). Le tratta per nostro conto. <a href="https://cloud.google.com/terms/data-processing-addendum" target="_blank" rel="noopener">Termini sul trattamento dei dati di Google Cloud</a></p>
   </div>
+  <!-- DA CONFERMARE: termini Cloud Vision: frase «solo per il tempo dell'analisi» tolta in attesa di conferma; link da aprire nel browser prima del deploy -->
+  <div class="card">
+    <p class="card-title">Meta Platforms Ireland Limited (Meta App Events)</p>
+    <p class="card-sub">Riceve gli eventi della misurazione pubblicitaria, solo se hai accettato (<a href="#misurazione">sezione 9</a>). Li tratta anche come titolare autonomo, per le proprie finalità, secondo la propria <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">informativa</a>.</p>
+  </div>
+  <div class="card">
+    <p class="card-title">TikTok (TikTok Technology Limited, Irlanda)</p>
+    <p class="card-sub">Riceve gli eventi della misurazione pubblicitaria, solo se hai accettato (<a href="#misurazione">sezione 9</a>). Li tratta anche come titolare autonomo, secondo la propria <a href="https://www.tiktok.com/legal/page/eea/privacy-policy/it" target="_blank" rel="noopener">informativa</a>.</p>
+  </div>
+  <!-- DA CONFERMARE: societa TikTok per i dati europei e link; possibile contitolarita con Meta e TikTok (domanda L-R2): se il legale conferma aggiungere la frase sulla contitolarita -->
   <div class="card">
     <p class="card-title">Google Places API</p>
     <p class="card-sub">Autocompletamento ricerca città e luoghi. <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy Google</a></p>
@@ -256,7 +275,7 @@
   </div>
   <div class="card">
     <p class="card-title">ManyChat (Manychat Inc., USA)</p>
-    <p class="card-sub">Invio automatico delle risposte e dei messaggi diretti su Instagram a chi commenta con una parola chiave (<a href="#instagram">sezione 16</a>). Agisce come responsabile del trattamento in base al proprio accordo sul trattamento dei dati. <a href="https://manychat.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy ManyChat</a></p>
+    <p class="card-sub">Invio automatico delle risposte e dei messaggi diretti su Instagram a chi commenta con una parola chiave (<a href="#instagram">sezione 16</a>). Agisce come responsabile del trattamento in base al proprio accordo sul trattamento dei dati e, per alcune finalità proprie (sicurezza, prevenzione degli abusi, obblighi di legge), come titolare autonomo. <a href="https://manychat.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy ManyChat</a></p>
   </div>
   <div class="card">
     <p class="card-title">Aruba S.p.A. (posta elettronica)</p>
@@ -281,6 +300,9 @@
 
   <p>ManyChat tratta i dati negli Stati Uniti e tramite fornitori anche fuori dall'UE; i trasferimenti avvengono con le Clausole Contrattuali Standard previste dal suo accordo sul trattamento dei dati.</p>
 
+  <p>Se accetti la misurazione pubblicitaria, Meta e TikTok possono trasferire i dati fuori dall'Unione Europea, anche negli Stati Uniti e, per TikTok, in altri Paesi, con le garanzie descritte nelle loro informative (per esempio le Clausole Contrattuali Standard).</p>
+  <!-- DA CONFERMARE: Paesi e garanzie sulle informative Meta e TikTok (DPF di Meta; SCC e accessi extra UE di TikTok); regione della funzione Cloud Vision in prod (su DEV us-west1) -->
+
   <p>Le richieste del modulo di Facebook e Instagram (sezione 14) arrivano da Meta Platforms Ireland Limited, titolare autonomo per la propria piattaforma; i trasferimenti che Meta effettua per i propri servizi sono descritti nella sua <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">informativa</a>. Noi le scarichiamo su un computer di EasyKick e non le inoltriamo a Web3Forms.</p>
 
   <!-- 6 -->
@@ -290,9 +312,13 @@
     <li><strong>Dati delle partite</strong>: le partite cancellate vengono eliminate automaticamente dopo 14 giorni</li>
     <li><strong>Candidature</strong>: le candidature in stato terminale vengono eliminate dopo 30 giorni</li>
     <li><strong>Token FCM</strong>: eliminato al logout o alla cancellazione dell'account</li>
+    <li><strong>Dati sugli errori (Crashlytics)</strong>: conservati da Google per un periodo limitato e poi cancellati</li>
+    <!-- DA CONFERMARE: durata Crashlytics (credo 90 giorni): scrivere il numero se confermato -->
     <li><strong>Codice d'invito e codice incollato</strong>: non conservati sui nostri server; il collegamento resta solo sul telefono, al massimo 7 giorni</li>
     <li><strong>Locandine condivise</strong>: create sul tuo telefono e non conservate sui nostri server</li>
-    <li><strong>Dati pubblicitari (AdMob)</strong>: gestiti secondo le policy di Google AdMob</li>
+    <li><strong>Misurazione pubblicitaria</strong>: la tua scelta (sì o no) e la sua data restano solo sul tuo telefono finché non disinstalli l'app; gli eventi inviati sono conservati da Meta e TikTok secondo le loro informative</li>
+    <li><strong>Foto rimosse dal controllo automatico</strong>: cancellate subito; nei registri tecnici del server restano per un periodo limitato il percorso del file e l'esito del controllo</li>
+    <!-- DA CONFERMARE: durata dei log Cloud Logging (credo 30 giorni): scrivere il numero se confermato -->
     <li><strong>Richieste di demo e informazioni (pagine business)</strong>: al massimo 12 mesi dall'ultimo contatto se non si conclude un contratto</li>
     <li><strong>Richieste dal modulo di Facebook e Instagram (sezione 14)</strong>: al massimo 12 mesi dall'ultimo contatto se non si conclude un contratto (file scaricato da Meta, riga del foglio ed email scambiate); Meta conserva i dati secondo la propria informativa</li>
     <li><strong>Contatti commerciali che iniziamo noi (sezione 15)</strong>: al massimo 12 mesi dall'ultimo contatto se non si diventa clienti (riga del foglio, email nella casella e conversazione Instagram, per la parte che dipende da noi); in caso di opposizione, solo il nome della struttura e il canale in una lista di esclusione, finché serve a rispettare l'opposizione</li>
@@ -309,7 +335,7 @@
     <li><strong>Limitazione</strong> — limitare il trattamento in determinati casi</li>
     <li><strong>Portabilità</strong> — ricevere i dati in formato strutturato e leggibile</li>
     <li><strong>Opposizione</strong> — opporti al trattamento basato su legittimo interesse</li>
-    <li><strong>Revoca del consenso</strong> — revocare in qualsiasi momento il consenso alla pubblicità</li>
+    <li><strong>Revoca del consenso</strong> — ritirare in qualsiasi momento il consenso alla misurazione pubblicitaria, da Impostazioni › Privacy nell'app</li>
   </ul>
 
   <div class="highlight">
@@ -327,14 +353,11 @@
   <p>In alternativa, puoi richiedere la cancellazione scrivendo a <a href="mailto:info@easykick.it">info@easykick.it</a> con oggetto: <em>"Richiesta cancellazione account EasyKick"</em>.</p>
 
   <!-- 9 -->
-  <h2>9. Pubblicità e Identificatori Pubblicitari</h2>
-  <p>EasyKick utilizza <strong>Google AdMob</strong> per mostrare annunci pubblicitari. AdMob può raccogliere e utilizzare l'identificatore pubblicitario del tuo dispositivo (GAID su Android, IDFA su iOS) per mostrare annunci personalizzati, previo tuo consenso.</p>
-  <p>Puoi gestire le preferenze pubblicitarie:</p>
-  <ul>
-    <li><strong>Android:</strong> Impostazioni → Privacy → Annunci → Reimposta ID pubblicità o disattiva la personalizzazione</li>
-    <li><strong>iOS:</strong> Impostazioni → Privacy → Tracciamento → disattiva per EasyKick</li>
-  </ul>
-  <p>Per maggiori informazioni su come Google utilizza i dati: <a href="https://policies.google.com/technologies/ads" target="_blank">Come Google utilizza i dati pubblicitari</a>.</p>
+  <h2 id="misurazione">9. Pubblicità e misurazione pubblicitaria</h2>
+  <p><strong>Nell'app non ci sono annunci pubblicitari.</strong> Usiamo Meta e TikTok solo per capire quali nostre pubblicità portano nuovi giocatori su EasyKick, e solo se lo accetti.</p>
+  <p><strong>Come funziona il consenso.</strong> Al primo avvio, prima di ogni altra schermata, l'app ti chiede se accetti. Se rispondi «Rifiuta», l'app non invia a Meta né a TikTok eventi né l'identificatore pubblicitario. Su iPhone, solo dopo il tuo «Accetta», compare anche la richiesta di Apple sul tracciamento: se la neghi, l'identificatore pubblicitario non viene inviato. Puoi cambiare idea quando vuoi da Impostazioni › Privacy › «Misurazione pubblicitaria». La tua scelta resta solo sul telefono.</p>
+  <!-- DA CONFERMARE: il Meta SDK nativo si avvia all'apertura anche senza consenso (manca AutoInitEnabled=false): non e certo che non contatti i server Meta (IP, impostazioni). Frase scritta nella forma sicura (eventi e identificatore); da rivedere dopo la correzione dell'app -->
+  <p>Puoi anche reimpostare o limitare l'identificatore pubblicitario dalle impostazioni del telefono: Android: Impostazioni › Privacy › Annunci; iPhone: Impostazioni › Privacy › Tracciamento.</p>
 
   <p><strong>Le nostre inserzioni su Facebook e Instagram.</strong> Quando vedi o clicchi una nostra inserzione, è Meta a decidere a chi mostrarla e a trattare i tuoi dati secondo la propria <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">informativa</a>; noi riceviamo solo statistiche aggregate (per esempio quanti clic e quanta spesa). Se compili il modulo dell'inserzione, vale la <a href="#modulo-meta">sezione 14</a>. Il sito easykick.it, comprese le pagine business e le pagine che si aprono dai link d'invito, non usa il Pixel di Meta, cookie di profilazione né strumenti di statistica, e non conta chi apre i link. Fanno eccezione i link dei messaggi automatici su Instagram: ManyChat registra se li apri (<a href="#instagram">sezione 16</a>). Anche nell'app non registriamo quanti inviti mandi né da quale link ti sei registrato. Se in futuro introducessimo strumenti di questo tipo, ti chiederemo prima il consenso quando necessario e aggiorneremo questa informativa.</p>
 
@@ -439,10 +462,11 @@
 
   <!-- 16 -->
   <h2 id="instagram">16. Messaggi automatici su Instagram (giocatori)</h2>
-  <p>Se commenti un nostro post o reel su Instagram con una parola chiave (per esempio «CODICE»), ti rispondiamo in automatico sotto il commento e in direct con il contenuto che hai chiesto e i link per scaricare l'app. Per farlo usiamo <strong>ManyChat</strong> (Manychat Inc., Stati Uniti), che tratta i dati per nostro conto come responsabile del trattamento.</p>
+  <p>Se commenti un nostro post o reel su Instagram con una parola chiave (per esempio «CODICE»), ti rispondiamo in automatico sotto il commento e in direct con il contenuto che hai chiesto e i link per scaricare l'app. Per farlo usiamo <strong>ManyChat</strong> (Manychat Inc., Stati Uniti), che tratta i dati per nostro conto come responsabile del trattamento. Per una parte limitata (per esempio sicurezza del servizio, prevenzione degli abusi e obblighi di legge) ManyChat agisce come titolare autonomo, secondo la propria <a href="https://manychat.com/legal/privacy" target="_blank" rel="noopener">informativa</a>.</p>
+  <!-- DA CONFERMARE: finalita tra parentesi da confrontare con l'Annex 1B del DPA di ManyChat; versione del DPA in vigore alla data del deploy (nuova versione efficace dal 16/12/2026) -->
   <p><strong>Quali dati.</strong> Il tuo identificativo e nome utente Instagram, nome e foto del profilo, il testo del commento e dei messaggi, i pulsanti che tocchi e i link che apri dal messaggio, con data e ora.</p>
   <p><strong>Perché e su quale base.</strong> Per mandarti ciò che hai chiesto commentando (art. 6(1)(b) GDPR) e per contare, in forma aggregata, quante persone chiedono il contenuto e aprono i link (legittimo interesse, art. 6(1)(f)). Non ti mandiamo messaggi promozionali che non hai chiesto, non creiamo profili e non usiamo questi dati per pubblicità.</p>
-  <p><strong>Chi li tratta.</strong> EasyKick (titolare, sezione 1); ManyChat (responsabile), con i propri fornitori elencati nel suo accordo sul trattamento dei dati; Meta Platforms Ireland Limited, titolare autonomo per Instagram (sezioni 4 e 5).</p>
+  <p><strong>Chi li tratta.</strong> EasyKick (titolare, sezione 1); ManyChat (responsabile; titolare autonomo per le finalità proprie indicate sopra), con i propri fornitori elencati nel suo accordo sul trattamento dei dati; Meta Platforms Ireland Limited, titolare autonomo per Instagram (sezioni 4 e 5).</p>
   <p><strong>Per quanto tempo.</strong> Cancelliamo il tuo contatto da ManyChat entro 90 giorni dall'ultima interazione; teniamo solo numeri complessivi senza nomi. Meta conserva la conversazione secondo la propria informativa.</p>
   <p><strong>I tuoi diritti.</strong> Scrivi «CANCELLA» in chat o a <a href="mailto:info@easykick.it">info@easykick.it</a>: cancelliamo il contatto entro 30 giorni. Restano gli altri diritti delle sezioni 7 e 13.</p>
 
