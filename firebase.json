@@ -41,6 +41,13 @@
         ]
       },
       {
+        "source": "/codice-del-calcetto.pdf",
+        "headers": [
+          { "key": "Content-Type", "value": "application/pdf" },
+          { "key": "Cache-Control", "value": "public, max-age=600" }
+        ]
+      },
+      {
         "source": "/.well-known/apple-app-site-association",
         "headers": [
           { "key": "Content-Type", "value": "application/octet-stream" }
