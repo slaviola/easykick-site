@@ -192,9 +192,9 @@
   <h3>Dati raccolti automaticamente</h3>
   <ul>
     <li><strong>Token FCM (Firebase Cloud Messaging)</strong> — per l'invio di notifiche push</li>
-    <li><strong>Misurazione pubblicitaria (solo se accetti)</strong> — se rispondi «Accetta» al primo avvio, l'app comunica a Meta e TikTok che l'hai installata e aperta e che ti sei iscritto o hai fatto l'accesso (solo il tipo di evento e il metodo «telefono», mai il numero, il nome o la città), insieme all'identificatore pubblicitario del telefono (GAID su Android; IDFA su iPhone solo se lo permetti anche nella richiesta di Apple) e ai dati tecnici che i loro strumenti aggiungono, come modello del telefono, sistema operativo e indirizzo IP. Se rifiuti, non parte nulla. Vedi la <a href="#misurazione">sezione 9</a>.</li>
+    <li><strong>Misurazione pubblicitaria (solo se accetti)</strong> — se rispondi «Accetta» al primo avvio, l'app comunica a Meta e TikTok che l'hai installata e aperta e che ti sei iscritto o hai fatto l'accesso (solo il tipo di evento e il metodo «telefono», mai il numero, il nome o la città), insieme all'identificatore pubblicitario del telefono (GAID su Android; IDFA su iPhone solo se lo permetti anche nella richiesta di Apple) e ai dati tecnici che i loro strumenti aggiungono, come modello del telefono, sistema operativo e indirizzo IP. Se rifiuti, l'app non invia a Meta né a TikTok eventi né l'identificatore pubblicitario. Vedi la <a href="#misurazione">sezione 9</a>.</li>
     <!-- DA CONFERMARE: elenco esatto dei dati tecnici aggiunti dagli SDK Meta e TikTok, da verificare sulla loro documentazione -->
-    <li><strong>Dati sugli errori (crash)</strong> — quando l'app si blocca o va in errore, Firebase Crashlytics registra cosa è successo: modello e sistema del telefono, versione dell'app, momento dell'errore e un identificativo casuale dell'installazione. Non colleghiamo questi dati al tuo nome né al tuo account</li>
+    <li><strong>Dati sugli errori (crash)</strong> — quando l'app si blocca o va in errore, Firebase Crashlytics registra cosa è successo: modello e sistema del telefono, versione dell'app, momento, tipo e testo tecnico dell'errore e un identificativo casuale dell'installazione. Non vi aggiungiamo il tuo nome né il tuo account</li>
     <!-- DA CONFERMARE: elenco dei campi Crashlytics da verificare sulla documentazione -->
     <li><strong>Foto caricate</strong> — foto profilo, stemmi e immagini di squadre, strutture ed eventi; ogni immagine viene controllata in automatico (vedi sezione 3, «Controllo delle immagini»)</li>
     <li><strong>Codice d'invito (Android)</strong> — se installi EasyKick da un link d'invito, Google Play ci passa i parametri del link: l'app usa solo il codice della partita, della sfida o dell'evento e scarta il resto (per esempio i parametri della campagna), senza salvarlo né inviarlo. Il collegamento alla partita può restare sul telefono al massimo 7 giorni, finché l'app lo apre. L'app legge il codice una sola volta, al primo avvio dopo l'installazione e solo se non hai ancora un account, lo usa per aprirti quella partita, sfida o evento e poi lo scarta. Il codice non contiene dati personali.</li>
@@ -214,7 +214,7 @@
   </div>
   <div class="card">
     <p class="card-title">Misurazione pubblicitaria (Meta e TikTok)</p>
-    <p class="card-sub">Capire quali nostre pubblicità su Meta (Facebook, Instagram) e TikTok portano nuovi giocatori su EasyKick. Base giuridica: consenso (Art. 6(1)(a) GDPR), che dai o neghi al primo avvio dell'app. Puoi ritirarlo quando vuoi da Impostazioni › Privacy › «Misurazione pubblicitaria»: dal ritiro non inviamo più nulla. L'app funziona allo stesso modo in tutti e due i casi.</p>
+    <p class="card-sub">Capire quali nostre pubblicità su Meta (Facebook, Instagram) e TikTok portano nuovi giocatori su EasyKick. Base giuridica: consenso (Art. 6(1)(a) GDPR), che dai o neghi al primo avvio dell'app. Puoi ritirarlo quando vuoi da Impostazioni › Privacy › «Misurazione pubblicitaria»: dal ritiro l'app non invia più eventi né l'identificatore pubblicitario. L'app funziona allo stesso modo in tutti e due i casi.</p>
   </div>
   <div class="card">
     <p class="card-title">Sicurezza e prevenzione frodi</p>
@@ -285,7 +285,7 @@
     <p class="card-title">Firebase Hosting (Google Ireland Ltd / Google LLC)</p>
     <p class="card-sub">Ospita il sito easykick.it e registra dati tecnici di connessione (per esempio l'indirizzo IP). <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy Policy Firebase</a></p>
   </div>
-  <div class="card"><p class="card-title">Google Play (Google Ireland Limited)</p><p class="card-sub">Lo store da cui scarichi l'app su Android. Se arrivi da un link d'invito, ci passa il codice contenuto nel link (vedi sezione 2). Per i dati dello store Google è titolare autonomo. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy Google</a></p></div>
+  <div class="card"><p class="card-title">Google Play (Google Ireland Limited)</p><p class="card-sub">Lo store da cui scarichi l'app su Android. Se arrivi da un link d'invito, ci passa i parametri del link, di cui l'app usa solo il codice (vedi sezione 2). Per i dati dello store Google è titolare autonomo. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy Google</a></p></div>
   <div class="card">
     <p class="card-title">Google Drive e Fogli</p>
     <p class="card-sub">Foglio di lavoro in cui annotiamo i contatti commerciali verso strutture e organizzatori (sezione 15) e le richieste arrivate dal modulo di Facebook e Instagram (sezione 14), con le sole informazioni indicate in quelle sezioni. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy Google</a></p>
